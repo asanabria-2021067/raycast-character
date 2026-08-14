@@ -1,5 +1,11 @@
+mod camera;
 mod framebuffer;
+mod ray;
+mod render;
 
+use std::f32::consts::PI;
+
+use camera::Camera;
 use framebuffer::Framebuffer;
 use raylib::prelude::*;
 
@@ -13,7 +19,8 @@ fn main() {
         .build();
 
     let mut fb = Framebuffer::new(WIDTH, HEIGHT);
-    fb.clear(Color::new(20, 20, 60, 255));
+    let camera = Camera::new(WIDTH, HEIGHT, PI / 3.0);
+    render::render_directions(&mut fb, &camera);
 
     let image = Image::gen_image_color(WIDTH, HEIGHT, Color::BLACK);
     let mut texture = rl
