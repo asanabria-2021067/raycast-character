@@ -2,15 +2,25 @@ use raylib::prelude::Color;
 
 use crate::camera::Camera;
 use crate::framebuffer::Framebuffer;
+use crate::sphere::Sphere;
 
-pub fn render_directions(fb: &mut Framebuffer, camera: &Camera) {
+pub fn render(fb: &mut Framebuffer, camera: &Camera, scene: &[Sphere], background: Color) {
     for y in 0..fb.height {
         for x in 0..fb.width {
             let ray = camera.ray_for_pixel(x, y);
-            let r = ((ray.direction.x + 1.0) * 0.5 * 255.0) as u8;
-            let g = ((ray.direction.y + 1.0) * 0.5 * 255.0) as u8;
-            let b = ((ray.direction.z + 1.0) * 0.5 * 255.0) as u8;
-            fb.set_pixel(x, y, Color::new(r, g, b, 255));
+
+            let mut closest_t = f32::INFINITY;
+            let mut hit_color = background;
+            for sphere in scene {
+                if let Some(t) = sphere.ray_intersect(&ray) {
+                    if t < closest_t {
+                        closest_t = t;
+                        hit_color = sphere.color;
+                    }
+                }
+            }
+
+            fb.set_pixel(x, y, hit_color);
         }
     }
 }

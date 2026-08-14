@@ -26,14 +26,6 @@ impl Framebuffer {
         self.pixels[idx + 3] = color.a;
     }
 
-    pub fn clear(&mut self, color: Color) {
-        for y in 0..self.height {
-            for x in 0..self.width {
-                self.set_pixel(x, y, color);
-            }
-        }
-    }
-
     pub fn as_bytes(&self) -> &[u8] {
         &self.pixels
     }
